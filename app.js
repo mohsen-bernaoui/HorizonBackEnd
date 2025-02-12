@@ -38,6 +38,9 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(cookieParser());
 connectDB();
+app.get('/', (req, res) => {
+  res.send('backend server is running');
+});
 app.use(express.json());
 app.use('/user',userRoute);
 app.use('/student',studentRoute);
