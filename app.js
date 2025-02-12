@@ -23,7 +23,7 @@ const LoggerRoute = require("./src/routes/LoggerRoute");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-origin = [
+const origins = [
   "https://horizon-formation.vercel.app",
   "https://horizon-formation-git-main-mohsen-bernaouis-projects.vercel.app",
   "https://horizon-formation-qnymw8gtj-mohsen-bernaouis-projects.vercel.app",
