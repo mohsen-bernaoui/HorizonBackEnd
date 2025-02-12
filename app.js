@@ -24,7 +24,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const corsOptions = {
-  origin: "https://horizon-formation.vercel.app",
+  origin: "horizon-formation-git-main-mohsen-bernaouis-projects.vercel.app",
   credentials: true,
   methods: "GET,POST,PUT,DELETE,OPTIONS,HEAD,PATCH",
   allowedHeaders: [
