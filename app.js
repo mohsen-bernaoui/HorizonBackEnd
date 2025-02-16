@@ -21,10 +21,10 @@ const AdminDashboardRoutes = require("./src/routes/AdminDashboardRoute");
 const diplomaRoute = require("./src/routes/diplomaRoute");
 const LoggerRoute = require("./src/routes/LoggerRoute");
 const app = express();
-const PORT = "https://horizon-formation.vercel.app";
+const PORT = 3000;
 
 const corsOptions = {
-  origin: "https://horizon-formation.vercel.app",
+  origin: "horizon-front-end-two.vercel.app",
   credentials: true,
   methods: "GET,POST,PUT,DELETE,OPTIONS,HEAD,PATCH",
   allowedHeaders: [
