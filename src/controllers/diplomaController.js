@@ -9,6 +9,9 @@ const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer');
 
+// Names are typed by staff and rendered by a real browser.
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 
 // Fonction pour ajouter un diplôme
 const addDiploma = async (req, res) => {
@@ -216,8 +219,8 @@ const downloadAttestationPDF = async (req, res) => {
         const htmlContent = `
             <div class="diploma-container">
                 <div class="diploma-body">
-                    <h2 class="formation-name">${formation.name || 'N/A'}</h2>
-                    <p class="student-name"> ${student.personalInfo.firstName || 'N/A'} ${student.personalInfo.lastName || 'N/A'}</p>
+                    <h2 class="formation-name">${escapeHtml(formation.name || 'N/A')}</h2>
+                    <p class="student-name"> ${escapeHtml(student.personalInfo.firstName || 'N/A')} ${escapeHtml(student.personalInfo.lastName || 'N/A')}</p>
                     <p class="diploma-date">${new Date(diploma.dateIssued).toLocaleDateString()}</p>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 const express = require("express");
+const requireStaff = require("./src/middlewares/requireStaff");
 const cors = require("cors");
 require("dotenv").config();
 const connectDB = require("./src/configs/database");
@@ -21,10 +22,11 @@ const AdminDashboardRoutes = require("./src/routes/AdminDashboardRoute");
 const diplomaRoute = require("./src/routes/diplomaRoute");
 const LoggerRoute = require("./src/routes/LoggerRoute");
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const corsOptions = {
-  origin: "https://horizon-front-end-two.vercel.app",
+  // Comma separated list of the front ends allowed to call this API.
+  origin: (process.env.CLIENT_ORIGIN || "https://horizon-formation.vercel.app,https://horizon-front-end-two.vercel.app,http://localhost:5173").split(","),
   credentials: true,
   methods: "GET,POST,PUT,DELETE,OPTIONS,HEAD,PATCH",
   allowedHeaders: [
@@ -41,6 +43,7 @@ app.get("/", (req, res) => {
   res.send("backend server is running");
 });
 app.use(express.json());
+app.use(requireStaff);
 app.use("/user", userRoute);
 app.use("/student", studentRoute);
 app.use("/classes", classController);
@@ -56,10 +59,15 @@ app.use("/admin-dashboard", AdminDashboardRoutes);
 app.use("/absence", absencesRoute);
 app.use("/diploma", diplomaRoute);
 app.use("/logger", LoggerRoute);
-app.listen(PORT, (error) => {
-  if (!error)
-    console.log(
-      "Server is Successfully Running, and App is listening on port " + PORT
-    );
-  else console.log("Error occurred, server can't start", error);
-});
+// Tests import the app without opening a port.
+if (require.main === module) {
+  app.listen(PORT, (error) => {
+    if (!error)
+      console.log(
+        "Server is Successfully Running, and App is listening on port " + PORT
+      );
+    else console.log("Error occurred, server can't start", error);
+  });
+}
+
+module.exports = app;
