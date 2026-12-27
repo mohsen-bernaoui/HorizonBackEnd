@@ -51,7 +51,9 @@ const register = async (req, res) => {
 };
 
 const login = async (req, res) => {
-  const { username, password } = req.body;
+  // Plain strings only: an object here would be read as a query.
+  const username = String(req.body.username ?? "");
+  const password = String(req.body.password ?? "");
 
   try {
     const user = await User.findOne({ username });
@@ -59,13 +61,12 @@ const login = async (req, res) => {
       return res.status(400).json({ message: "Nom d'utulisateur Invalide !" });
     }
 
-    if (user.status === "inactive" || user.archived === true) {
+    if (user.status === "inactif" || user.archived === true) {
       return res
         .status(403)
         .json({ message: "Veuillez Contacter l'adminstration " });
     }
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const isMatch = await bcrypt.compare(password, hashedPassword);
+    const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(400).json({ message: "Mot de Passe Invalide" });
     }

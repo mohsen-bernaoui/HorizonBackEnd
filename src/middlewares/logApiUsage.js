@@ -25,8 +25,9 @@ const logApiUsage = async (req, res, next) => {
         endpoint: req.originalUrl,
         method: req.method,
         timestamp: new Date(),
-        headers: req.headers,
-        body: req.body,
+        // Never the credentials.
+        headers: { ...req.headers, authorization: undefined, cookie: undefined },
+        body: { ...req.body, password: undefined, oldPassword: undefined, newPassword: undefined },
         userAgent: req.get("User-Agent"),
         ip: req.ip,
         responseStatus: res.locals.responseStatus,
