@@ -16,6 +16,48 @@ The first administrator has to be inserted into the `users` collection by hand (
 
 Every route except sign-in needs an active staff account. Only an administrator manages accounts and reads the activity log. `npm test` checks this against a real MongoDB.
 
+## Data model
+
+An arrow means one [Mongoose schema](src/models) refers to another.
+
+```mermaid
+flowchart LR
+    Absence --> Student
+    Absence --> Class
+    Availability --> Teacher
+    Class --> Student
+    Class --> Formation
+    Course --> Teacher
+    Diploma --> Student
+    Diploma --> Class
+    Diploma --> Formation
+    Formation --> Course
+    Grade --> Student
+    Grade --> Course
+    Grade --> Class
+    Invoice --> Student
+    Invoice --> Formation
+    Log --> User
+    Payment --> Student
+    Payment --> Invoice
+    ReportCard --> Student
+    ReportCard --> Course
+    Teacher --> Formation
+    Teacher --> Course
+    Schedule --> Class
+    Schedule --> Salle
+    Schedule --> Course
+    Schedule --> Teacher
+    Student --> Formation
+    Student --> Class
+    Student --> Invoice
+    Student --> Payment
+    Student --> Absence
+    Student --> Grade
+    Student --> ReportCard
+    Student --> Diploma
+```
+
 ## Known limits
 
 Input validation is thin on several routes, and errors are returned in French and English.
